@@ -1,6 +1,7 @@
 const productId = new URLSearchParams(window.location.search)
     .get("product") || "brownie-cake";
 
+
 const products = {
     "brownie-cake": {
         name: "Brownie Cake",
@@ -11,8 +12,49 @@ const products = {
         name: "Walnut Brownie Delight",
         unitPrice: 599,
         unitLabel: "500 g cake"
+    },
+    "fudge-brownie": {
+        name: "Fudge Brownie",
+        unitPrice: 50,
+        unitLabel: "piece"
+    },
+    "walnut-brownie": {
+        name: "Walnut Brownie",
+        unitPrice: 60,
+        unitLabel: "piece"
+    },
+    "biscoff-brownie": {
+        name: "Biscoff Brownie",
+        unitPrice: 60,
+        unitLabel: "piece"
+    },
+    "nutella-brownie": {
+        name: "Nutella Brownie",
+        unitPrice: 60,
+        unitLabel: "piece"
+    },
+    "brownie-tub": {
+        name: "Brownie Tub",
+        unitPrice: 150,
+        unitLabel: "tub"
+    },
+    "fudge-brownie-box": {
+        name: "Fudge Brownie Box",
+        unitPrice: 299,
+        unitLabel: "500 g box"
+    },
+    "round-brownie-cake": {
+        name: "Round Brownie Cake",
+        unitPrice: 399,
+        unitLabel: "500 g cake"
+    },
+    "heart-brownie-cake": {
+        name: "Heart Brownie Cake",
+        unitPrice: 399,
+        unitLabel: "500 g cake"
     }
 };
+
 
 const selectedProduct = products[productId];
 
@@ -91,20 +133,32 @@ fetch("/api/config")
         document.querySelector("#unitPrice").textContent =
             money(config.unitPrice);
 
+
         document.querySelector("#quantityLabel").textContent =
-            productId === "walnut-brownie-delight"
-                ? "Number of 500 g cakes *"
-                : "Quantity *";
+            "Quantity (" + selectedProduct.unitLabel + ") *";
 
         document.querySelector("#priceLabel").textContent =
-            productId === "walnut-brownie-delight"
-                ? "Price per 500 g cake"
-                : "Price per brownie cake";
+            "Price per " + selectedProduct.unitLabel;
 
-        document.querySelector("#productWeightNote").textContent =
-            productId === "walnut-brownie-delight"
-                ? "Minimum order: 500 g. Each additional quantity adds another 500 g cake."
-                : "";
+        const weightNote = document.querySelector("#productWeightNote");
+
+        if (selectedProduct.unitLabel.includes("500 g")) {
+            weightNote.textContent =
+                "Each quantity represents one 500 g " +
+                (selectedProduct.unitLabel.includes("box")
+                    ? "box."
+                    : "cake.");
+        } else {
+            weightNote.textContent = "";
+        }
+
+        const selectedName =
+            document.querySelector("#selectedProductName");
+
+        if (selectedName) {
+            selectedName.textContent = selectedProduct.name;
+        }
+
 
         document.querySelector("#waTop").href =
             waLink("Hi! I'd like to order " + config.productName + ".");

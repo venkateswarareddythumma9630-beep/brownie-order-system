@@ -110,7 +110,10 @@ public class OrderController {
         String selectedProductName;
         BigDecimal selectedPrice;
 
+
         switch (selectedProductId) {
+
+            // Existing products — preserved
             case "brownie-cake" -> {
                 selectedProductName = productName;
                 selectedPrice = configuredPrice;
@@ -119,6 +122,50 @@ public class OrderController {
             case "walnut-brownie-delight" -> {
                 selectedProductName = "Walnut Brownie Delight";
                 selectedPrice = new BigDecimal("599.00");
+            }
+
+            // Individual brownies
+            case "fudge-brownie" -> {
+                selectedProductName = "Fudge Brownie";
+                selectedPrice = new BigDecimal("50.00");
+            }
+
+            case "walnut-brownie" -> {
+                selectedProductName = "Walnut Brownie";
+                selectedPrice = new BigDecimal("60.00");
+            }
+
+            case "biscoff-brownie" -> {
+                selectedProductName = "Biscoff Brownie";
+                selectedPrice = new BigDecimal("60.00");
+            }
+
+            case "nutella-brownie" -> {
+                selectedProductName = "Nutella Brownie";
+                selectedPrice = new BigDecimal("60.00");
+            }
+
+            // Brownie tub
+            case "brownie-tub" -> {
+                selectedProductName = "Brownie Tub";
+                selectedPrice = new BigDecimal("150.00");
+            }
+
+            // 500 g brownie box
+            case "fudge-brownie-box" -> {
+                selectedProductName = "Fudge Brownie Box";
+                selectedPrice = new BigDecimal("299.00");
+            }
+
+            // 500 g brownie cakes
+            case "round-brownie-cake" -> {
+                selectedProductName = "Round Brownie Cake";
+                selectedPrice = new BigDecimal("399.00");
+            }
+
+            case "heart-brownie-cake" -> {
+                selectedProductName = "Heart Brownie Cake";
+                selectedPrice = new BigDecimal("399.00");
             }
 
             default -> throw new ResponseStatusException(
