@@ -80,8 +80,8 @@
                         {
                                 "@type": "ListItem",
                                 "position": 9,
-                                "name": "Round Brownie Cake",
-                                "url": "https://hamsabrownie.in/order.html?product=round-brownie-cake"
+                                "name": "Square Brownie Cake",
+                                "url": "https://hamsabrownie.in/order.html?product=square-brownie-cake"
                         },
                         {
                                 "@type": "ListItem",
@@ -93,7 +93,7 @@
         }
 }
     </script>
-    <link rel="stylesheet" href="/style.css?v=20261030-2">
+    <link rel="stylesheet" href="/style.css?v=20261206-3">
     <style>
         /* Additional styles scoped to this page; existing site styles stay intact. */
         .product-info strong { display: block; margin: 12px 0; font-size: 1.25rem; }
@@ -125,13 +125,44 @@
             </div>
         </article>
         <article class="product-card walnut-product">
-            <div class="product-photo"><img src="/images/walnut-brownie-delight.png" alt="Round chocolate brownie cake topped with walnuts" loading="lazy"></div>
+
+            <div class="product-photo walnut-slider"
+                 role="region"
+                 aria-label="Walnut Brownie Delight photos">
+
+                <img class="walnut-slide active"
+                     src="/images/walnut-brownie-delight.png"
+                     alt="Walnut Brownie Delight">
+
+                <img class="walnut-slide"
+                     src="/images/walnut-brownie-delight-birthday.jpg"
+                     alt="Customized Walnut Brownie Delight birthday cake">
+
+                <button type="button"
+                        class="walnut-prev"
+                        aria-label="Previous image">❮</button>
+
+                <button type="button"
+                        class="walnut-next"
+                        aria-label="Next image">❯</button>
+
+                <div class="walnut-dots">
+                    <button type="button"
+                            class="walnut-dot active"
+                            aria-label="View first image"></button>
+
+                    <button type="button"
+                            class="walnut-dot"
+                            aria-label="View second image"></button>
+                </div>
+
+            </div>
             <div class="product-info">
                 <span class="walnut-new-badge">✦ NEW ARRIVAL</span>
                 <h2>Walnut Brownie Delight</h2>
                 <p>A rich, moist, round chocolate brownie cake with a soft plum-cake-like texture, generously topped with crunchy walnuts.</p>
-                <span class="walnut-weight">Minimum weight: 500 g</span>
-                <strong>₹599</strong>
+                <span class="walnut-weight">Weight: 650 - 750g</span>
+                <strong>Price: ₹649</strong>
                 <a class="product-order-btn" href="/order.html?product=walnut-brownie-delight">Order Now <span aria-hidden="true">→</span></a>
             </div>
         </article>
@@ -197,22 +228,43 @@
             </div>
         </article>
         <article class="product-card">
-            <div class="product-photo"><img src="/images/brownies-chocolate-delight.png" alt="Round Brownie Cake from Hamsa Brownies" loading="lazy"></div>
+            <div class="product-photo">
+                <img src="/images/square-brownie-cake.jpg"
+                     alt="Homemade square chocolate brownie cake"
+                     loading="lazy">
+            </div>
             <div class="product-info">
-                <span class="home-kicker">500 G</span>
-                <h2>Round Brownie Cake</h2>
-                <p>Our chocolate brownie cake in a round shape.</p>
-                <strong>₹399 · 500 g</strong>
-                <a class="product-order-btn" href="/order.html?product=round-brownie-cake">Order Now <span aria-hidden="true">→</span></a>
+                <span class="home-kicker">CELEBRATION SPECIAL</span>
+
+                <h2>Square Brownie Cake</h2>
+
+                <p>A rich chocolate brownie cake beautifully decorated
+                    with chocolate drizzle and delightful toppings.
+                    Perfect for birthdays, anniversaries and special occasions.</p>
+
+                <span class="walnut-weight">Weight: 550 - 650g</span>
+
+                <strong>Price: ₹649</strong>
+
+                <a class="product-order-btn"
+                   href="/order.html?product=square-brownie-cake">
+                    Order Now <span aria-hidden="true">→</span>
+                </a>
             </div>
         </article>
+
         <article class="product-card">
-            <div class="product-photo"><img src="/images/decadent-walnut-chocolate-brownie.png" alt="Heart Brownie Cake from Hamsa Brownies" loading="lazy"></div>
+            <div class="product-photo"><img src="/images/heart-brownie-cake.jpg?v=20261206-1"
+                                            alt="Homemade heart-shaped chocolate brownie cake by Hamsa Brownies"
+                                            loading="lazy"></div>
             <div class="product-info">
-                <span class="home-kicker">500 G</span>
+                <span class="home-kicker">CELEBRATION SPECIAL</span>
                 <h2>Heart Brownie Cake</h2>
-                <p>A heart-shaped brownie cake for special moments.</p>
-                <strong>₹399 · 500 g</strong>
+                <p>A rich chocolate brownie cake beautifully decorated
+                    with chocolate drizzle and delightful toppings.
+                    Perfect for birthdays, anniversaries and special occasions.</p>
+                <span class="walnut-weight">Weight: 650 - 750g</span>
+                <strong>Price: ₹649</strong>
                 <a class="product-order-btn" href="/order.html?product=heart-brownie-cake">Order Now <span aria-hidden="true">→</span></a>
             </div>
         </article>
@@ -229,5 +281,103 @@
         .catch(() => { document.querySelector("#productPrice").textContent = "Contact us for pricing"; });
 </script>
 <script src="/layout.js?v=20261030-1" defer></script>
+
+<script>
+    (() => {
+        const slider = document.querySelector(".walnut-slider");
+
+        if (!slider) return;
+
+        const slides = slider.querySelectorAll(".walnut-slide");
+        const dots = slider.querySelectorAll(".walnut-dot");
+
+        let currentIndex = 0;
+        let timer;
+        let touchStartX = 0;
+
+        function showSlide(index) {
+            currentIndex =
+                (index + slides.length) % slides.length;
+
+            slides.forEach((slide, i) => {
+                slide.classList.toggle(
+                    "active", i === currentIndex
+                );
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle(
+                    "active", i === currentIndex
+                );
+
+                dot.setAttribute(
+                    "aria-current",
+                    String(i === currentIndex)
+                );
+            });
+        }
+
+        function stopAutoSlide() {
+            clearInterval(timer);
+        }
+
+        function startAutoSlide() {
+            stopAutoSlide();
+
+            if (window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches) return;
+
+            timer = setInterval(() => {
+                showSlide(currentIndex + 1);
+            }, 4000);
+        }
+
+        slider.querySelector(".walnut-prev")
+            .addEventListener("click", () => {
+                showSlide(currentIndex - 1);
+                stopAutoSlide();
+            });
+
+        slider.querySelector(".walnut-next")
+            .addEventListener("click", () => {
+                showSlide(currentIndex + 1);
+                stopAutoSlide();
+            });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+                showSlide(index);
+                stopAutoSlide();
+            });
+        });
+
+        slider.addEventListener("mouseenter", stopAutoSlide);
+        slider.addEventListener("mouseleave", startAutoSlide);
+        slider.addEventListener("focusin", stopAutoSlide);
+
+        slider.addEventListener("touchstart", event => {
+            touchStartX = event.changedTouches[0].screenX;
+            stopAutoSlide();
+        }, { passive: true });
+
+        slider.addEventListener("touchend", event => {
+            const touchEndX =
+                event.changedTouches[0].screenX;
+
+            const difference = touchStartX - touchEndX;
+
+            if (difference > 50) {
+                showSlide(currentIndex + 1);
+            } else if (difference < -50) {
+                showSlide(currentIndex - 1);
+            }
+        }, { passive: true });
+
+        showSlide(0);
+        startAutoSlide();
+    })();
+</script>
+
 </body>
 </html>

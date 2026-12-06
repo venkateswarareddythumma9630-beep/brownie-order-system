@@ -10,8 +10,8 @@ const products = {
     },
     "walnut-brownie-delight": {
         name: "Walnut Brownie Delight",
-        unitPrice: 599,
-        unitLabel: "500 g cake"
+        unitPrice: 649,
+        unitLabel: "650 g - 750 g cake"
     },
     "fudge-brownie": {
         name: "Fudge Brownie",
@@ -43,15 +43,15 @@ const products = {
         unitPrice: 299,
         unitLabel: "500 g box"
     },
-    "round-brownie-cake": {
-        name: "Round Brownie Cake",
-        unitPrice: 399,
-        unitLabel: "500 g cake"
+    "square-brownie-cake": {
+        name: "Square Brownie Cake",
+        unitPrice: 649,
+        unitLabel: "550 g - 650 g cake"
     },
     "heart-brownie-cake": {
         name: "Heart Brownie Cake",
-        unitPrice: 399,
-        unitLabel: "500 g cake"
+        unitPrice: 649,
+        unitLabel: "650 g - 750 g cake"
     }
 };
 
@@ -160,11 +160,19 @@ fetch("/api/config")
         }
 
 
-        document.querySelector("#waTop").href =
-            waLink("Hi! I'd like to order " + config.productName + ".");
+        const waTop = document.querySelector("#waTop");
 
-        document.querySelector("#waBottom").href =
-            waLink("Hi! I'd like to order " + config.productName + ".");
+        if (waTop) {
+            waTop.href =
+                waLink("Hi! I'd like to order " + config.productName + ".");
+        }
+
+        const waBottom = document.querySelector("#waBottom");
+
+        if (waBottom) {
+            waBottom.href =
+                waLink("Hi! I'd like to order " + config.productName + ".");
+        }
 
         updateTotal();
     })

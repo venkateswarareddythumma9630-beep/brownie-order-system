@@ -1836,3 +1836,80 @@
     .tracking-brownie { animation: none; }
     .tracking-node { transition: none; }
 }
+
+/* Walnut Brownie Delight image slider */
+
+.walnut-slider {
+    position: relative;
+    overflow: hidden;
+}
+
+.walnut-slider .walnut-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.walnut-slider .walnut-slide.active {
+    display: block;
+}
+
+.walnut-prev,
+.walnut-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+}
+
+.walnut-prev {
+    left: 10px;
+}
+
+.walnut-next {
+    right: 10px;
+}
+
+.walnut-prev:hover,
+.walnut-next:hover {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.walnut-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.walnut-dot {
+    width: 9px;
+    height: 9px;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+}
+
+.walnut-dot.active {
+    background: #ffffff;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+

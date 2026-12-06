@@ -158,14 +158,14 @@ public class OrderController {
             }
 
             // 500 g brownie cakes
-            case "round-brownie-cake" -> {
-                selectedProductName = "Round Brownie Cake";
-                selectedPrice = new BigDecimal("399.00");
+            case "square-brownie-cake" -> {
+                selectedProductName = "Square Brownie Cake";
+                selectedPrice = new BigDecimal("649.00");
             }
 
             case "heart-brownie-cake" -> {
                 selectedProductName = "Heart Brownie Cake";
-                selectedPrice = new BigDecimal("399.00");
+                selectedPrice = new BigDecimal("649.00");
             }
 
             default -> throw new ResponseStatusException(
